@@ -92,6 +92,8 @@ final class HelpPages
         'basalto.sites.index' => 'verwaltung-sites',
         'basalto.sites.create' => 'verwaltung-sites',
         'basalto.sites.sso' => 'betrieb-sso',
+        // TB 05 Echto: Formularschutz je Site
+        'basalto.sites.echto' => 'verwaltung-sites',
         // TB 53: Anmeldung für Kundenkonten (Google, Microsoft, GitHub, LinkedIn)
         'basalto.sites.social' => 'verwaltung-kundenanmeldung',
         'basalto.setup.themes' => 'einrichtung-aussehen',

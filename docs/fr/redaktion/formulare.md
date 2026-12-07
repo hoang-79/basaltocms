@@ -94,6 +94,7 @@ La **protection anti-spam** fonctionne sans énigme pour les visiteurs. Le champ
 - un contrôle du temps : qui envoie moins de 3 secondes après le chargement est considéré comme une machine — de même que qui envoie une page restée ouverte plus de 14 jours,
 - une limite de 5 envois par minute et par adresse IP.
 - une petite **tâche de calcul pour le navigateur** (preuve de travail) : elle s’exécute en arrière-plan pendant la saisie, sans énigme et sans données transmises à des tiers ; sous le formulaire s’affiche « Protection anti-spam : vérifié ». Sans script, le formulaire pose un petit calcul (« 4 + 7 = »). Elle se désactive sous Administration › Réglages › Protection anti-spam.
+- en option, **Echto**, un service suisse de vérification contre les robots (echto.ch) : le formulaire affiche le widget d’Echto et, à l’envoi, Basalto demande un verdict à Echto. Echto reçoit un jeton, l’identifiant du formulaire, l’adresse IP et le navigateur, jamais le contenu. Echto vérifie un formulaire lorsque le thème le demande (`spam: honeypot, timing, echto`) et que le site est connecté sous Administration › Sites › « Protection de formulaire Echto ». Si Echto refuse l’envoi, il compte comme spam. Si la vérification manque parce que JavaScript est désactivé, l’expéditeur voit un avis au lieu du message de remerciement. Si Echto ne répond pas en deux secondes, l’envoi passe.
 
 Le spam n’est jamais enregistré, seulement compté. L’expéditeur reçoit la même réponse de remerciement que tout le monde — ainsi, une machine n’apprend pas où elle a échoué.
 

@@ -11,7 +11,8 @@ use Basalto\Lava\Structure\Value;
 /**
  * Ein Formular aus Lava (M-11) — aus dem Theme (`form contact`, Station H) oder aus dem Baukasten (Site-Quelle
  * `forms.lava`). Aktionen: Mail an `to`, Speichern (`store`, Standard an), Weiterleitung (`redirect: -> seite`),
- * Webhook (`webhook: https://…`, Geheimnis in der Datenbank). Das Zustimmungsfeld fügt der Kern immer an (N-05).
+ * Webhook (`webhook: https://…`, Geheimnis in der Datenbank), Formularschutz Echto (`spam: …, echto`). Das
+ * Zustimmungsfeld fügt der Kern immer an (N-05).
  */
 final class FormDefinition
 {
@@ -84,6 +85,24 @@ final class FormDefinition
         $value = $this->definition->value('retain');
 
         return is_numeric(rtrim((string) $value, 'd')) ? max(1, (int) rtrim((string) $value, 'd')) : $default;
+    }
+
+    /**
+     * Ob das Formular den Formularschutz Echto verlangt (`spam: honeypot, timing, echto`). Köderfeld, Zeit-Token und
+     * Prüfung im Browser bleiben immer an; Echto kommt dazu, sobald die Site eine Verbindung eingerichtet hat.
+     */
+    public function usesEchto(): bool
+    {
+        $property = $this->definition->property('spam');
+        foreach ($property === null ? [] : $property->values as $value) {
+            foreach (preg_split('/[,;\s]+/', strtolower($value->text())) ?: [] as $guard) {
+                if ($guard === 'echto') {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /** @return list<FormField> */

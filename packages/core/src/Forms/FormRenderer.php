@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Basalto\Core\Forms;
 
+use Basalto\Core\Security\Echto;
 use Basalto\Core\Security\ProofOfWork;
 use Basalto\Core\Sites\CurrentSite;
 use Illuminate\Contracts\Support\MessageBag;
@@ -40,7 +41,7 @@ final class FormRenderer
     /** Feldmarken für die Live-Vorschau des Baukastens (TB 31): `data-basalto-field` am Rahmen jedes Feldes */
     private bool $marks = false;
 
-    public function __construct(private readonly SpamGuard $guard, private readonly ProofOfWork $pow) {}
+    public function __construct(private readonly SpamGuard $guard, private readonly ProofOfWork $pow, private readonly Echto $echto) {}
 
     /** Dieselbe Ausgabe mit Feldmarken — nur für die Vorschau im Backend, nie für Gäste. */
     public function withMarks(): self
@@ -85,6 +86,10 @@ final class FormRenderer
         // TB 50: Spamschutz im Browser, wenn er für die Site an ist (nicht in der Vorschau des Baukastens)
         if (! $this->marks && $this->pow->enabled(app(CurrentSite::class)->get(), 'formular')) {
             $html .= $this->pow->field('formular', $lang);
+        }
+        // Formularschutz Echto, wenn das Formular ihn verlangt und die Site verbunden ist (nicht in der Vorschau)
+        if (! $this->marks) {
+            $html .= $this->echto->widget(app(CurrentSite::class)->get(), $form, $lang);
         }
 
         return $html.sprintf('<button type="submit">%s</button></form>', $e($submit));

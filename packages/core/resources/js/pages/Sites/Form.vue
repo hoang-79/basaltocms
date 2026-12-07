@@ -42,6 +42,8 @@ const props = defineProps<{
     sso_url?: string | null;
     /** TB 53: Anmeldung für Kundenkonten über Google, Microsoft, GitHub, LinkedIn */
     social_url?: string | null;
+    /** Formularschutz Echto je Site — nur für Betreiber und Konto-Verwaltung */
+    echto_url?: string | null;
 }>();
 
 const page = usePage<BackendProps>();
@@ -300,12 +302,18 @@ const exportClasses =
         :title="title"
         :crumb="$t(':site › Verwaltung › Sites', { site: siteName })"
     >
-        <template v-if="export_url || sso_url || social_url" #actions>
+        <template
+            v-if="export_url || sso_url || social_url || echto_url"
+            #actions
+        >
             <Link v-if="sso_url" :href="sso_url" :class="exportClasses">{{
                 $t('Anmeldung über SSO')
             }}</Link>
             <Link v-if="social_url" :href="social_url" :class="exportClasses">{{
                 $t('Anmeldung für Kundenkonten')
+            }}</Link>
+            <Link v-if="echto_url" :href="echto_url" :class="exportClasses">{{
+                $t('Formularschutz Echto')
             }}</Link>
             <a
                 v-if="export_url"

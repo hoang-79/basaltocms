@@ -23,6 +23,7 @@ One row per site:
 What the four tabs “General”, “Languages”, “Domains” and “Modules” contain is explained in the setup help: [The site](../einrichtung/site.md). Plus at the top right:
 
 - **“Sign-in via SSO”** — set up sign-in via Microsoft Entra ID or Google Workspace (see [SSO](../betrieb/sso.md)).
+- **“Echto form protection”** — enter the site key and secret from your [Echto](https://echto.ch) account. Echto then checks every form whose theme asks for `spam: honeypot, timing, echto`; the page lists which ones. The secret is stored encrypted and never shown again. Left empty, the stored one stays. Only site owners and account administrators can set it up. The switch takes Echto out of all forms for a while; honeypot field, time check and computing task remain. Exports leave the connection out; set it up again in another installation.
 - **“Customer account sign-in”** — customers sign in on the frontend with Google, Microsoft, GitHub or LinkedIn (see [Customer account sign-in](kundenanmeldung.md)).
 - **“Download export”** — the whole site as a ZIP: content as JSON and all media, in the same format as the import; without form submissions and members (personal data). For a copy or a move to another installation. An export does not replace a backup of the whole installation (see [Operations](betrieb.md#backups)).
 

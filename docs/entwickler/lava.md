@@ -203,6 +203,10 @@ gallery file link relation repeater slug email url color code seo json` — dazu
 
 Formular-Feldtypen: `text email number tel url date textarea select radio checkbox file range hidden explanation group`.
 
+Spamschutz im Formular: `spam: honeypot, timing` (Köderfeld und Zeitprüfung, immer an). Mit `spam: honeypot, timing, echto`
+prüft zusätzlich Echto (echto.ch), sobald die Site unter Verwaltung › Sites › «Formularschutz Echto» verbunden ist; ohne
+Verbindung bleibt das Formular wie bisher. Umsetzung: `Basalto\Core\Security\Echto`.
+
 Was `basalto:publish` zusätzlich gegen die Datenbank prüft (`check: links, images, alt-texts, translations, forms`
 sowie immer Rote Linie, Rechtsseiten und Umleitungen), steht in `Basalto\Core\Publish\PublishChecks`.
 

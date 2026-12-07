@@ -23,6 +23,7 @@ Une ligne par site :
 Le contenu des quatre onglets « Général », « Langues », « Domaines » et « Modules » est expliqué dans l’aide de la configuration : [Le site](../einrichtung/site.md). En plus, en haut à droite :
 
 - **« Connexion via SSO »** — configurer la connexion via Microsoft Entra ID ou Google Workspace (voir [SSO](../betrieb/sso.md)).
+- **« Protection de formulaire Echto »** — saisir la clé du site et le secret du compte [Echto](https://echto.ch). Echto vérifie ensuite chaque formulaire dont le thème demande `spam: honeypot, timing, echto` ; la page indique lesquels. Le secret est enregistré chiffré et n’est plus jamais affiché. Laissé vide, celui enregistré reste. Seuls les exploitants du site et l’administration du compte peuvent le configurer. L’interrupteur retire Echto de tous les formulaires pour un temps ; champ leurre, contrôle du temps et tâche de calcul restent. L’export n’inclut pas la connexion ; configurez-la à nouveau dans une autre installation.
 - **« Connexion des comptes clients »** — les clientes et clients se connectent sur le frontend avec Google, Microsoft, GitHub ou LinkedIn (voir [Connexion des comptes clients](kundenanmeldung.md)).
 - **« Télécharger l’export »** — tout le site sous forme de ZIP : les contenus en JSON et tous les médias, dans le même format que l’import ; sans les envois de formulaires ni les membres (données personnelles). Pour une copie ou un transfert vers une autre installation. Un export ne remplace pas une sauvegarde de toute l’installation (voir [Exploitation](betrieb.md#sauvegardes)).
 

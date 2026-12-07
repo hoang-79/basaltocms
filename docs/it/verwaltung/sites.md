@@ -23,6 +23,7 @@ Una riga per sito:
 Che cosa si trova nelle quattro schede «Generale», «Lingue», «Domini» e «Moduli» lo spiega la guida alla configurazione: [Il sito](../einrichtung/site.md). Inoltre, in alto a destra:
 
 - **«Accesso tramite SSO»** — configurare l’accesso tramite Microsoft Entra ID o Google Workspace (vedi [SSO](../betrieb/sso.md)).
+- **«Protezione moduli Echto»** — inserire la chiave del sito e il secret dall’account [Echto](https://echto.ch). Echto verifica poi ogni modulo il cui tema richiede `spam: honeypot, timing, echto`; la pagina indica quali. Il secret viene salvato cifrato e non viene più mostrato. Lasciato vuoto, resta quello salvato. Possono configurarlo solo i gestori del sito e l’amministrazione dell’account. L’interruttore toglie Echto da tutti i moduli per un periodo; campo esca, controllo del tempo e compito di calcolo restano. L’esportazione non include il collegamento; in un’altra installazione va configurato di nuovo.
 - **«Accesso per account cliente»** — i clienti accedono al frontend con Google, Microsoft, GitHub o LinkedIn (vedi [Accesso per account cliente](kundenanmeldung.md)).
 - **«Scarica l’esportazione»** — l’intero sito come ZIP: contenuti come JSON e tutti i media, nello stesso formato dell’importazione; senza invii dei moduli e membri (dati personali). Per una copia o un trasferimento in un’altra installazione. Un’esportazione non sostituisce un backup dell’intera installazione (vedi [Esercizio](betrieb.md#backup)).
 

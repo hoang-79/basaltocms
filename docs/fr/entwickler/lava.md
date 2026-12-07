@@ -204,6 +204,10 @@ gallery file link relation repeater slug email url color code seo json` — plus
 
 Types de champs de formulaire : `text email number tel url date textarea select radio checkbox file range hidden explanation group`.
 
+Protection anti-spam d’un formulaire : `spam: honeypot, timing` (champ leurre et contrôle du temps, toujours actifs). Avec
+`spam: honeypot, timing, echto`, Echto (echto.ch) vérifie aussi le formulaire dès que le site est connecté sous Administration ›
+Sites › « Protection de formulaire Echto » ; sans connexion, le formulaire reste inchangé. Mise en œuvre : `Basalto\Core\Security\Echto`.
+
 Ce que `basalto:publish` vérifie en plus par rapport à la base de données (`check: links, images, alt-texts, translations, forms`
 ainsi que, toujours, la ligne rouge, les pages juridiques et les redirections) figure dans `Basalto\Core\Publish\PublishChecks`.
 

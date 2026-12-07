@@ -95,6 +95,7 @@ final class SiteExporter
         'account_exports' => 'Exporte aus dem Konto-Bereich der SaaS — Archive der Quellinstallation mit Ablaufdatum (7 Tage), gehören zum Konto, nicht zur Site',
         // TB 13 Scheibe 4 (M-25): SSO je Site
         'sso_connections' => 'SSO-Einrichtung der Site — App-Registrierung mit verschlüsseltem Client-Secret (APP_KEY der Quellinstallation) und Redirect-URLs auf deren Hosts; in der Zielinstallation neu einrichten',
+        'echto_connections' => 'Formularschutz Echto der Site — Secret verschlüsselt mit dem APP_KEY der Quellinstallation, Site-Schlüssel an die Domains der Quelle gebunden; in der Zielinstallation neu einrichten',
         // TB 13 Scheibe 3: Modul KI-Vorschläge (M-24) — Geheimnis und Protokoll, keine Inhalte der Site
         'ai_settings' => 'KI-Einstellung des Moduls KI-Vorschläge — trägt den Schlüssel des Kunden (Geheimnis, mit dem App-Schlüssel der Quellinstallation verschlüsselt); in der Zielinstallation neu eintragen',
         'ai_usages' => 'Nutzungsprotokoll des Moduls KI-Vorschläge — Kennungen von Benutzern der Quellinstallation, zählt nach dem Umzug neu',

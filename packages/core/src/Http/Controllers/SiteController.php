@@ -131,6 +131,7 @@ final class SiteController
             // TB 13 Scheibe 4 (M-25): Anmeldung über SSO — eigene Seite (Secret ohne Autosave), nur für Betreiber und Konto-Verwaltung
             'sso_url' => $site !== null && Gate::allows('manageSso', $site) ? route('basalto.sites.sso', $site) : null,
             'social_url' => $site !== null && Gate::allows('manageSso', $site) ? route('basalto.sites.social', $site) : null,
+            'echto_url' => $site !== null && Gate::allows('manageSso', $site) ? route('basalto.sites.echto', $site) : null,
         ]);
     }
 

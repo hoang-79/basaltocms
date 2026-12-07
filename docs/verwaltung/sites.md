@@ -23,6 +23,7 @@ Je Site eine Zeile:
 Was in den vier Reitern «Allgemein», «Sprachen», «Domains» und «Module» steht, erklärt die Hilfe zur Einrichtung: [Die Site](../einrichtung/site.md). Dazu oben rechts:
 
 - **«Anmeldung über SSO»** — die Anmeldung über Microsoft Entra ID oder Google Workspace einrichten (siehe [SSO](../betrieb/sso.md)).
+- **«Formularschutz Echto»** — Site-Schlüssel und Secret aus dem Konto bei [Echto](https://echto.ch) eintragen. Danach prüft Echto jedes Formular, dessen Theme `spam: honeypot, timing, echto` verlangt; die Seite listet, welche das sind. Das Secret wird verschlüsselt gespeichert und nie wieder angezeigt. Leer gelassen bleibt das gespeicherte. Einrichten dürfen nur Betreiber der Site und die Verwaltung des Kontos. Der Schalter nimmt Echto vorübergehend aus allen Formularen, Köderfeld, Zeitprüfung und Rechenaufgabe bleiben. Beim Export bleibt die Verbindung weg; in einer anderen Installation richten Sie sie neu ein.
 - **«Anmeldung für Kundenkonten»** — Kundinnen und Kunden melden sich im Frontend mit Google, Microsoft, GitHub oder LinkedIn an (siehe [Anmeldung für Kundenkonten](kundenanmeldung.md)).
 - **«Export herunterladen»** — die ganze Site als ZIP: Inhalte als JSON und alle Medien, im selben Format wie der Import; ohne Formulareingänge und Mitglieder (Personendaten). Für eine Kopie oder einen Umzug in eine andere Installation. Ein Export ersetzt kein Backup der ganzen Installation (siehe [Betrieb](betrieb.md#backups)).
 

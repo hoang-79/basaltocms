@@ -203,6 +203,10 @@ gallery file link relation repeater slug email url color code seo json` — plus
 
 Form field types: `text email number tel url date textarea select radio checkbox file range hidden explanation group`.
 
+Spam protection in a form: `spam: honeypot, timing` (honeypot field and time check, always on). With `spam: honeypot, timing, echto`
+Echto (echto.ch) also checks the form as soon as the site is connected under Administration › Sites › “Echto form protection”; without
+a connection the form stays as it was. Implementation: `Basalto\Core\Security\Echto`.
+
 What `basalto:publish` additionally checks against the database (`check: links, images, alt-texts, translations, forms`
 and always the red line, legal pages and redirects) is defined in `Basalto\Core\Publish\PublishChecks`.
 

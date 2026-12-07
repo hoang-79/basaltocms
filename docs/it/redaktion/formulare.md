@@ -94,6 +94,7 @@ La **protezione antispam** funziona senza enigmi per i visitatori. Il campo, il 
 - un controllo del tempo: chi invia prima di 3 secondi dal caricamento viene considerato una macchina — così come chi invia una pagina rimasta aperta per più di 14 giorni,
 - un limite di 5 invii al minuto per indirizzo IP.
 - un piccolo **compito di calcolo per il browser** (proof of work): si svolge in background durante la compilazione, senza enigmi e senza dati a terzi; sotto il modulo compare «Protezione antispam: verificato». Senza script il modulo chiede una semplice somma («4 + 7 =»). Si disattiva in Amministrazione › Impostazioni › Protezione antispam.
+- su richiesta anche **Echto**, un servizio svizzero di verifica contro i bot (echto.ch): il modulo mostra il widget di Echto e all’invio Basalto chiede un verdetto a Echto. A Echto vanno un token, l’identificativo del modulo, l’indirizzo IP e il browser, mai il contenuto. Echto verifica un modulo quando il tema lo richiede (`spam: honeypot, timing, echto`) e il sito è collegato in Amministrazione › Siti › «Protezione moduli Echto». Se Echto rifiuta l’invio, conta come spam. Se la verifica manca perché JavaScript è disattivato, il mittente vede un avviso invece del ringraziamento. Se Echto non risponde entro due secondi, l’invio passa.
 
 Lo spam non viene mai salvato, solo contato. Il mittente riceve la stessa risposta di ringraziamento di tutti gli altri — così una macchina non impara dove ha fallito.
 

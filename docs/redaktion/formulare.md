@@ -94,6 +94,7 @@ Der **Spam-Schutz** funktioniert ohne Rätsel für Besucher. Feld, Zeitprüfung 
 - eine Zeitprüfung: Wer schneller als 3 Sekunden nach dem Laden sendet, gilt als Maschine — ebenso, wer eine Seite sendet, die länger als 14 Tage offen war,
 - ein Limit von 5 Eingängen je Minute und IP-Adresse.
 - eine kleine **Rechenaufgabe für den Browser** (Proof of Work): Sie läuft beim Ausfüllen im Hintergrund, ohne Rätsel und ohne Daten an Dritte; unter dem Formular steht «Spamschutz: geprüft». Ohne Skript fragt das Formular eine einfache Rechnung («4 + 7 =»). Abschalten lässt sie sich unter Verwaltung › Einstellungen › Spamschutz.
+- auf Wunsch zusätzlich **Echto**, ein Schweizer Prüfdienst gegen Bots (echto.ch): Im Formular erscheint das Widget von Echto, und beim Absenden fragt Basalto bei Echto nach. Zu Echto gehen ein Token, die Kennung des Formulars, die IP-Adresse und der Browser, nie der Inhalt. Echto prüft ein Formular, wenn das Theme es verlangt (`spam: honeypot, timing, echto`) und die Site unter Verwaltung › Sites › «Formularschutz Echto» verbunden ist. Lehnt Echto ab, gilt die Einsendung als Spam. Fehlt die Prüfung, weil JavaScript aus ist, sieht der Absender einen Hinweis statt der Danke-Antwort. Antwortet Echto nicht innert zwei Sekunden, geht die Einsendung durch.
 
 Spam wird nie gespeichert, nur gezählt. Der Absender bekommt dieselbe Danke-Antwort wie alle anderen — so lernt eine Maschine nicht, woran sie gescheitert ist.
 

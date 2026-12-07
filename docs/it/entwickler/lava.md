@@ -205,6 +205,10 @@ gallery file link relation repeater slug email url color code seo json` — in p
 
 Tipi di campo dei form: `text email number tel url date textarea select radio checkbox file range hidden explanation group`.
 
+Protezione antispam di un form: `spam: honeypot, timing` (campo esca e controllo del tempo, sempre attivi). Con
+`spam: honeypot, timing, echto` verifica anche Echto (echto.ch), non appena il sito è collegato in Amministrazione › Siti ›
+«Protezione moduli Echto»; senza collegamento il form resta com’era. Implementazione: `Basalto\Core\Security\Echto`.
+
 Ciò che `basalto:publish` verifica in più rispetto al database (`check: links, images, alt-texts, translations, forms`
 nonché sempre linea rossa, pagine legali e reindirizzamenti) si trova in `Basalto\Core\Publish\PublishChecks`.
 

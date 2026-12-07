@@ -49,7 +49,7 @@ final class ActivityController
             // TB 12 Scheibe 1: Konto-Rollen im Konto-Bereich der SaaS
             'account.role' => __('Konto-Rolle geändert'),
             // TB 13 Scheibe 4 (M-25): SSO für Backend-Benutzer
-            'sso.updated' => __('SSO eingerichtet'), 'sso.removed' => __('SSO entfernt'), 'sso.linked' => __('SSO verknüpft'), 'sso.refused' => __('SSO abgewiesen'), 'sso.user_created' => __('Benutzer über SSO angelegt'), 'sso.role_granted' => __('Rolle über SSO vergeben'),
+            'sso.updated' => __('SSO eingerichtet'), 'sso.removed' => __('SSO entfernt'), 'echto.updated' => __('Formularschutz Echto eingerichtet'), 'echto.removed' => __('Formularschutz Echto entfernt'), 'sso.linked' => __('SSO verknüpft'), 'sso.refused' => __('SSO abgewiesen'), 'sso.user_created' => __('Benutzer über SSO angelegt'), 'sso.role_granted' => __('Rolle über SSO vergeben'),
             // TB 53: Anmeldung über Drittanbieter für Kundenkonten
             'social.updated' => __('Anmeldung für Kundenkonten eingerichtet'), 'social.removed' => __('Anmeldung für Kundenkonten entfernt'),
             // TB 12 Scheibe 3: Domains der SaaS

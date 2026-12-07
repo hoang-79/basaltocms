@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Basalto\Core\Sso;
 
 use Basalto\Core\Backend\Backend;
+use Basalto\Core\Http\Controllers\EchtoSettingsController;
 use Basalto\Core\Http\Controllers\SsoLoginController;
 use Basalto\Core\Http\Controllers\SsoSettingsController;
 use Basalto\Core\Http\Middleware\HandleBackendRequests;
@@ -60,6 +61,10 @@ final class SsoServiceProvider extends ServiceProvider
             Route::put('sites/{site}/anmeldung/{provider}', [SsoSettingsController::class, 'update'])->where('provider', 'entra|google')->name('sites.sso.update');
             Route::delete('sites/{site}/anmeldung/{provider}', [SsoSettingsController::class, 'destroy'])->where('provider', 'entra|google')->name('sites.sso.destroy');
             Route::post('sites/{site}/anmeldung/{provider}/testen', [SsoSettingsController::class, 'check'])->where('provider', 'entra|google')->middleware('throttle:10,1')->name('sites.sso.check');
+            // Formularschutz Echto je Site — dieselbe Berechtigung wie SSO (Schlüssel eines fremden Dienstes)
+            Route::get('sites/{site}/echto', [EchtoSettingsController::class, 'edit'])->name('sites.echto');
+            Route::put('sites/{site}/echto', [EchtoSettingsController::class, 'update'])->name('sites.echto.update');
+            Route::delete('sites/{site}/echto', [EchtoSettingsController::class, 'destroy'])->name('sites.echto.destroy');
         });
     }
 }

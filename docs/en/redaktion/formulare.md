@@ -94,6 +94,7 @@ Only people who may do everything with forms (right “Forms · all”) see and 
 - a time check: whoever sends faster than 3 seconds after loading counts as a machine — as does whoever sends a page that was open for more than 14 days,
 - a limit of 5 submissions per minute and IP address.
 - a small **computing task for the browser** (proof of work): it runs in the background while the form is filled in, with no puzzle and no data sent to third parties; below the form it says “Spam protection: checked”. Without JavaScript the form asks a simple sum (“4 + 7 =”). It can be switched off under Administration › Settings › Spam protection.
+- optionally also **Echto**, a Swiss bot-checking service (echto.ch): the form shows the Echto widget, and on submission Basalto asks Echto for a verdict. Echto receives a token, the form identifier, the IP address and the browser, never the content. Echto checks a form when the theme asks for it (`spam: honeypot, timing, echto`) and the site is connected under Administration › Sites › “Echto form protection”. If Echto rejects the submission, it counts as spam. If the check is missing because JavaScript is off, the sender sees a notice instead of the thank-you message. If Echto does not answer within two seconds, the submission goes through.
 
 Spam is never stored, only counted. The sender gets the same thank-you response as everyone else — so a machine does not learn why it failed.
 

@@ -12,6 +12,7 @@ use Basalto\Core\Forms\SpamGuard;
 use Basalto\Core\Jobs\DeliverFormSubmission;
 use Basalto\Core\Models\FormSubmission;
 use Basalto\Core\Rules\EmailAddress;
+use Basalto\Core\Security\Echto;
 use Basalto\Core\Sites\CurrentSite;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -30,7 +31,7 @@ use Illuminate\Validation\Rule;
  */
 final class FormSubmissionController
 {
-    public function __construct(private readonly CurrentSite $current, private readonly FormCatalog $catalog, private readonly SpamGuard $guard) {}
+    public function __construct(private readonly CurrentSite $current, private readonly FormCatalog $catalog, private readonly SpamGuard $guard, private readonly Echto $echto) {}
 
     public function __invoke(Request $request, string $handle): RedirectResponse|JsonResponse
     {
@@ -52,12 +53,30 @@ final class FormSubmissionController
             return $json ? $this->sent($form, $lang) : redirect($thanks);
         }
 
+        // Formularschutz Echto: «block» still wie Spam; ohne Token (kein JavaScript) ein Hinweis, damit kein Mensch
+        // glaubt, seine Nachricht sei angekommen
+        $echto = $this->echto->reason($request, $site, $form);
+        if ($echto === Echto::BLOCKED) {
+            $record->forceFill(['spam_count' => $record->spam_count + 1, 'spam_last_at' => now()])->save();
+
+            return $json ? $this->sent($form, $lang) : redirect($thanks);
+        }
+        if ($echto === Echto::MISSING) {
+            $message = __('Dieses Formular prüft ohne Rätsel, ob ein Mensch es abschickt – dafür braucht es JavaScript.', [], $lang);
+            if ($json) {
+                return response()->json(['message' => FormRenderer::errorSummary($lang), 'errors' => ['echto' => [$message]]], 422);
+            }
+
+            return redirect($page.'?formular='.$handle.'#formular-'.$handle)->withErrors(['echto' => $message], 'form_'.$handle)
+                ->withInput($request->except(array_merge(['_t', SpamGuard::HONEYPOT, Echto::TOKEN], $this->fileNames($form))));
+        }
+
         $validator = Validator::make($request->all(), $this->rules($form), $this->messages($lang), $this->attributes($form, $lang));
         if ($validator->fails() && $json) {
             return response()->json(['message' => FormRenderer::errorSummary($lang), 'errors' => $validator->errors()->toArray()], 422);
         }
         if ($validator->fails()) {
-            return redirect($page.'?formular='.$handle.'#formular-'.$handle)->withErrors($validator, 'form_'.$handle)->withInput($request->except(array_merge(['_t', SpamGuard::HONEYPOT], $this->fileNames($form))));
+            return redirect($page.'?formular='.$handle.'#formular-'.$handle)->withErrors($validator, 'form_'.$handle)->withInput($request->except(array_merge(['_t', SpamGuard::HONEYPOT, Echto::TOKEN], $this->fileNames($form))));
         }
 
         $data = [];
