@@ -61,6 +61,7 @@ use Basalto\Core\Console\VendorSiteCommand;
 use Basalto\Core\Console\VerifyDomainsCommand;
 use Basalto\Core\Content\ContentTypes;
 use Basalto\Core\Content\Pages;
+use Basalto\Core\Database\MariaDbConnection;
 use Basalto\Core\Demo\DemoMode;
 use Basalto\Core\Events\EntrySaved;
 use Basalto\Core\Events\VersionTransitioned;
@@ -135,6 +136,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Http\Kernel as KernelContract;
 use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Database\Connection;
 use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\Events\NotificationSending;
@@ -173,6 +175,8 @@ final class CoreServiceProvider extends ServiceProvider
         // CR-011 TB 61: Auskunft und Löschen aus dem Kundenkonto nur für die eigene Site
         $this->app->scoped(PersonScope::class);
         $this->root = dirname(__DIR__);
+        // Schnelle Spaltenabfrage für MariaDB, bis laravel/framework#62870 erscheint (siehe MariaDbSchemaGrammar)
+        Connection::resolverFor('mariadb', static fn ($connection, $database, $prefix, array $config): MariaDbConnection => new MariaDbConnection($connection, $database, $prefix, $config));
         $this->mergeConfigFrom($this->root.'/config/basalto.php', 'basalto');
         // Mehrzahl auf Deutsch aus dem Schlüssel statt aus der Ersatzsprache (siehe SourceLocaleTranslator)
         $this->app->extend('translator', static fn (Translator $translator): Translator => $translator instanceof SourceLocaleTranslator ? $translator : SourceLocaleTranslator::from($translator));
